@@ -16,7 +16,7 @@ OWNER = "gamenerds"
 AUTHORS = {"gamenerds", "Game Nerds", "Alex Novosad", 'Alex "Sasha" Novosad'}
 DAY = 86400
 WINDOWS = {"All time": None, "Past year": 365 * DAY, "Past 30 days": 30 * DAY}
-TOP = 8
+MIN_SHARE = 0.01  # languages below this share of all time are totalled under Other
 
 EXTENSIONS = {
     "Python": "py pyi", "Swift": "swift", "TypeScript": "ts tsx mts cts",
@@ -103,8 +103,8 @@ def percent(share):
 
 def render(totals, theme):
     overall = totals["All time"]
-    langs = [lang for lang, _ in overall.most_common(TOP)]
-    if len(overall) > TOP:
+    langs = [lang for lang, count in overall.most_common() if count >= MIN_SHARE * overall.total()]
+    if len(overall) > len(langs):
         langs.append("Other")
     left, col, bar, row, top = 124, 232, 160, 26, 92
     height = top + row * len(langs) + 14
