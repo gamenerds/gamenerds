@@ -1,7 +1,7 @@
 """Render the language card: lines added in my own commits, by language and time window.
 
-Counts non-fork repos only. Private repos are included only when STATS_TOKEN is set,
-and only as part of the totals: never print a repo name, since Actions logs are public.
+Counts every non-fork repo the local gh login can read under my account, plus the
+organizations in PROFILE_ORGS (space separated). Only combined totals are published.
 """
 import os
 import re
@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 OWNER = "gamenerds"
-AUTHORS = {"gamenerds", "Game Nerds", "Alex Novosad"}
+AUTHORS = {"gamenerds", "Game Nerds", "Alex Novosad", 'Alex "Sasha" Novosad'}
 DAY = 86400
 WINDOWS = {"All time": None, "Past year": 365 * DAY, "Past 30 days": 30 * DAY}
 TOP = 8
@@ -29,8 +29,8 @@ EXTENSIONS = {
 }
 LANGUAGE = {ext: lang for lang, exts in EXTENSIONS.items() for ext in exts.split()}
 VENDORED = re.compile(
-    r"(^|/)(node_modules|vendor|third_party|External|Pods|Resources|dist|build|\.next|\.venv|venv|site-packages)/"
-    r"|\.min\.(js|css)$|\.framework/"
+    r"(^|/)(node_modules|vendor|third_party|External|Pods|Resources|dist|build|\.next|\.venv|venv|site-packages|typechain|typechain-types|generated|artifacts|libs|htmx|locales)/"
+    r"|\.min\.(js|css)$|\.framework/|\.d\.ts$|(^|/)wallet\.js$"
 )
 
 THEMES = {
@@ -47,31 +47,43 @@ def run(*cmd):
 
 
 def list_repos():
-    visibility = [] if os.environ.get("STATS_TOKEN") else ["--visibility", "public"]
-    names = run("gh", "repo", "list", OWNER, "--source", "--limit", "1000", *visibility,
-                "--json", "name,isEmpty", "--jq", ".[] | select(.isEmpty | not) | .name").split()
-    return [name for name in names if name != OWNER]
+    repos = []
+    for owner in [OWNER, *os.environ.get("PROFILE_ORGS", "").split()]:
+        repos += run("gh", "repo", "list", owner, "--source", "--limit", "1000",
+                     "--json", "nameWithOwner,isEmpty",
+                     "--jq", ".[] | select(.isEmpty | not) | .nameWithOwner").split()
+    return [repo for repo in repos if repo != f"{OWNER}/{OWNER}"]
 
 
 def parse_log(log):
-    """Yield (author timestamp, path, lines added) for each file in my commits."""
-    mine, when = False, 0
+    """Yield (commit, author timestamp, path, lines added) for each file in my commits.
+
+    Expects oldest commits first. A file created again at a path that already existed was
+    carried over from another branch or restored, so only its first creation counts.
+    """
+    mine, when, commit = False, 0, ""
+    created, recreated = set(), set()
     for line in log.splitlines():
         if line.startswith("\x01"):
-            when, author = line[1:].split("\x02")
+            when, author, commit = line[1:].split("\x02")
             mine, when = author in AUTHORS, int(when)
+            recreated.clear()
+        elif line.startswith(":"):
+            status, path = line.split("\t")[:2]
+            if status.endswith(" A"):
+                (recreated if path in created else created).add(path)
         elif mine and line:
             added, _, path = line.split("\t", 2)
-            if added != "-":
-                yield when, path.rstrip('}"'), int(added)
+            if added != "-" and path not in recreated:
+                yield commit, when, path.rstrip('}"'), int(added)
 
 
 def additions(repo, root):
     path = f"{root}/{repo}"
-    run("gh", "repo", "clone", f"{OWNER}/{repo}", path, "--", "--bare", "--single-branch")
-    log = run("git", "-C", path, "log", "--no-merges", "-M", "--numstat", "--format=%x01%at%x02%an")
-    return [(when, LANGUAGE[ext], added) for when, file, added in parse_log(log)
-            if (ext := file.rpartition(".")[2].lower()) in LANGUAGE and not VENDORED.search(file)]
+    run("gh", "repo", "clone", repo, path, "--", "--bare", "--single-branch")
+    log = run("git", "-C", path, "log", "--reverse", "--no-merges", "-M", "--raw", "--numstat", "--format=%x01%at%x02%an%x02%H")
+    return {(commit, file): (when, LANGUAGE[ext], added) for commit, when, file, added in parse_log(log)
+            if (ext := file.rpartition(".")[2].lower()) in LANGUAGE and not VENDORED.search(file)}
 
 
 def tally(rows, now):
@@ -126,10 +138,13 @@ def render(totals, theme):
 
 def main():
     with tempfile.TemporaryDirectory() as root, ThreadPoolExecutor(6) as pool:
-        rows = [r for repo_rows in pool.map(lambda repo: additions(repo, root), list_repos()) for r in repo_rows]
+        # Keyed by commit and file, so history copied between repos counts once.
+        rows = {}
+        for repo_rows in pool.map(lambda repo: additions(repo, root), list_repos()):
+            rows.update(repo_rows)
     if not rows:
         raise SystemExit("no commits matched, keeping the existing card")
-    totals = tally(rows, time.time())
+    totals = tally(rows.values(), time.time())
     for theme in THEMES:
         Path(f"languages-{theme}.svg").write_text(render(totals, theme))
     for name, counts in totals.items():
