@@ -20,6 +20,7 @@ WINDOWS = {"All time": None, "Past year": 365 * DAY, "Past 30 days": 30 * DAY}
 MIN_SHARE = 0.01  # languages below this share of all time are totalled under Other
 
 EXTENSIONS = {
+    "Blood": "blood", "WGSL": "wgsl", "Solidity": "sol",
     "Python": "py pyi", "Swift": "swift", "TypeScript": "ts tsx mts cts",
     "JavaScript": "js jsx mjs cjs", "Rust": "rs", "Go": "go", "Move": "move",
     "Objective-C": "m mm h", "C#": "cs", "C": "c", "C++": "cpp cc cxx hpp",
@@ -64,26 +65,40 @@ def list_repos():
 
 
 def parse_log(log):
-    """Yield (commit, author timestamp, path, lines added) for each file in my commits.
+    """Yield (commit, author timestamp, path, lines added, blob, is new file) for each file in my commits.
 
     Expects oldest commits first. A file created again at a path that already existed was
     carried over from another branch or restored, so only its first creation counts.
     """
     mine, when, commit = False, 0, ""
-    created, recreated = set(), set()
+    existed, change = set(), {}
     for line in log.splitlines():
         if line.startswith("\x01"):
             when, author, commit = line[1:].split("\x02")
             mine, when = author in AUTHORS, int(when)
-            recreated.clear()
+            change = {}
         elif line.startswith(":"):
-            status, path = line.split("\t")[:2]
-            if status.endswith(" A"):
-                (recreated if path in created else created).add(path)
+            meta, path = line.split("\t")[:2]
+            blob, status = meta.split()[3:5]
+            if status == "A":
+                change[path] = (blob, "recreated" if path in existed else "created")
+                existed.add(path)
+            else:
+                change[line.split("\t")[-1]] = (blob, "edited")
         elif mine and line:
             added, _, path = line.split("\t", 2)
-            if added != "-" and path not in recreated:
-                yield commit, when, path.rstrip('}"'), int(added)
+            blob, kind = change.get(path, (None, "edited"))
+            if added != "-" and kind != "recreated":
+                yield commit, when, path.rstrip('}"'), int(added), blob, kind == "created"
+
+
+def drop_copies(rows):
+    """Skip new files whose exact content was already committed, such as a package copied between repos."""
+    seen = set()
+    for when, lang, added, blob, created in sorted(rows, key=lambda row: row[0]):
+        if not (created and blob in seen):
+            yield when, lang, added
+        seen.add(blob)
 
 
 def sync(repo):
@@ -100,8 +115,9 @@ def sync(repo):
 
 def additions(repo):
     log = run("git", "-C", sync(repo), "log", "FETCH_HEAD", "--reverse", "--no-merges", "-M",
-              "--raw", "--numstat", "--format=%x01%at%x02%an%x02%H")
-    return {(commit, file): (when, LANGUAGE[ext], added) for commit, when, file, added in parse_log(log)
+              "--raw", "--no-abbrev", "--numstat", "--format=%x01%at%x02%an%x02%H")
+    return {(commit, file): (when, LANGUAGE[ext], added, blob, created)
+            for commit, when, file, added, blob, created in parse_log(log)
             if (ext := file.rpartition(".")[2].lower()) in LANGUAGE and not VENDORED.search(file)}
 
 
@@ -163,7 +179,7 @@ def main():
             rows.update(repo_rows)
     if not rows:
         raise SystemExit("no commits matched, keeping the existing card")
-    totals = tally(rows.values(), time.time())
+    totals = tally(list(drop_copies(rows.values())), time.time())
     for theme in THEMES:
         Path(f"languages-{theme}.svg").write_text(render(totals, theme))
     for name, counts in totals.items():
