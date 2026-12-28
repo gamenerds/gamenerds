@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="t">
+<title id="t">Languages by share of lines added: all time, past year, past 30 days</title>
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#efefef}.m{fill:#9c9c9c;font-size:12px}.h{font-weight:600}</style>
+<rect x=".5" y=".5" width="839" height="339" rx="6" fill="#0d1117" stroke="#3d444d"/>
+<text class="h" x="20" y="30" style="font-size:15px">Languages</text>
+<text class="m" x="820" y="30" text-anchor="end">share of lines added in my commits</text>
+<text class="h" x="124" y="66">All time</text>
+<text class="m" x="284" y="66" text-anchor="end">76,586 lines</text>
+<rect x="124" y="92" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="92" width="98.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="100">61%</text>
+<rect x="124" y="118" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="118" width="28.3" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="126">18%</text>
+<rect x="124" y="144" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="144" width="27.1" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="152">17%</text>
+<rect x="124" y="170" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="170" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="178">2%</text>
+<rect x="124" y="196" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="196" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="204">1%</text>
+<rect x="124" y="222" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="222" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="230">&lt;1%</text>
+<rect x="124" y="248" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="248" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="256">&lt;1%</text>
+<rect x="124" y="274" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="274" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="282">&lt;1%</text>
+<rect x="124" y="300" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="124" y="300" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="294" y="308">&lt;1%</text>
+<text class="h" x="356" y="66">Past year</text>
+<text class="m" x="516" y="66" text-anchor="end">60,526 lines</text>
+<rect x="356" y="92" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="356" y="92" width="124.1" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="526" y="100">78%</text>
+<rect x="356" y="118" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="526" y="126">–</text>
+<rect x="356" y="144" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="356" y="144" width="34.3" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="526" y="152">21%</text>
+<rect x="356" y="170" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="526" y="178">–</text>
+<rect x="356" y="196" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="356" y="196" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="526" y="204">&lt;1%</text>
+<rect x="356" y="222" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="356" y="222" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="526" y="230">&lt;1%</text>
+<rect x="356" y="248" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="526" y="256">–</text>
+<rect x="356" y="274" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="526" y="282">–</text>
+<rect x="356" y="300" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="526" y="308">–</text>
+<text class="h" x="588" y="66">Past 30 days</text>
+<text class="m" x="748" y="66" text-anchor="end">60,526 lines</text>
+<rect x="588" y="92" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="588" y="92" width="124.1" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="758" y="100">78%</text>
+<rect x="588" y="118" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="758" y="126">–</text>
+<rect x="588" y="144" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="588" y="144" width="34.3" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="758" y="152">21%</text>
+<rect x="588" y="170" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="758" y="178">–</text>
+<rect x="588" y="196" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="588" y="196" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="758" y="204">&lt;1%</text>
+<rect x="588" y="222" width="160" height="8" rx="4" fill="#21262d"/>
+<rect x="588" y="222" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="758" y="230">&lt;1%</text>
+<rect x="588" y="248" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="758" y="256">–</text>
+<rect x="588" y="274" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="758" y="282">–</text>
+<rect x="588" y="300" width="160" height="8" rx="4" fill="#21262d"/>
+<text class="m" x="758" y="308">–</text>
+<text x="20" y="101">Python</text>
+<text x="20" y="127">Objective-C</text>
+<text x="20" y="153">Swift</text>
+<text x="20" y="179">TypeScript</text>
+<text x="20" y="205">JavaScript</text>
+<text x="20" y="231">Shell</text>
+<text x="20" y="257">HTML</text>
+<text x="20" y="283">Move</text>
+<text x="20" y="309">Other</text>
+</svg>
