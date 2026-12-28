@@ -29,8 +29,15 @@ EXTENSIONS = {
 }
 LANGUAGE = {ext: lang for lang, exts in EXTENSIONS.items() for ext in exts.split()}
 VENDORED = re.compile(
-    r"(^|/)(node_modules|vendor|third_party|External|Pods|Resources|dist|build|\.next|\.venv|venv|site-packages|typechain|typechain-types|generated|artifacts|libs|htmx|locales)/"
-    r"|\.min\.(js|css)$|\.framework/|\.d\.ts$|(^|/)wallet\.js$"
+    # Dependencies
+    r"(^|/)(node_modules|bower_components|vendor|third_party|External|Pods|Carthage|libs|htmx"
+    r"|\.venv|venv|site-packages|MagicalRecord|Mantle"
+    # Build output, generated code, bundled assets and translations
+    r"|dist|build|Build|\.build|DerivedData|target|out|coverage|\.next|\.nuxt|\.output|\.svelte-kit"
+    r"|typechain|typechain-types|generated|artifacts|TemplateData|Resources|locales)/"
+    r"|\.min\.(js|css)$|\.framework/|\.d\.ts$"
+    # Single third-party files
+    r"|(^|/)(wallet\.js|(Modified)?StyledPageControl\.[hm]|UIImage\+ImageEffects\.[hm])$"
 )
 
 THEMES = {
