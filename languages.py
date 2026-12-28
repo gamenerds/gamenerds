@@ -16,7 +16,8 @@ OWNER = "gamenerds"
 AUTHORS = {"gamenerds", "Game Nerds", "Alex Novosad", 'Alex "Sasha" Novosad'}
 CACHE = Path.home() / "Library/Caches/gamenerds-profile"
 DAY = 86400
-WINDOWS = {"Past year": 365 * DAY, "Past 30 days": 30 * DAY}
+# Days ago, from and up to. The windows do not overlap, and together cover a year.
+WINDOWS = {"Past 60 days": (60, 0), "305 days before that": (365, 60)}
 TOP = 5  # per window; the rest are totalled under Other
 
 EXTENSIONS = {
@@ -124,8 +125,8 @@ def additions(repo):
 def tally(rows, now):
     totals = {name: Counter() for name in WINDOWS}
     for when, lang, added in rows:
-        for name, span in WINDOWS.items():
-            if when >= now - span:
+        for name, (start, end) in WINDOWS.items():
+            if end * DAY <= max(0, now - when) < start * DAY:
                 totals[name][lang] += added
     return totals
 
@@ -146,7 +147,7 @@ def render(totals, theme):
     c = THEMES[theme]
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img" aria-labelledby="t">',
-        '<title id="t">Top languages by share of lines added: past year and past 30 days</title>',
+        '<title id="t">Top languages by share of lines added: past 60 days, and the 305 days before that</title>',
         f'<style>text{{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:{c["ink"]}}}'
         f'.m{{fill:{c["muted"]};font-size:12px}}.h{{font-weight:600}}</style>',
         f'<rect x=".5" y=".5" width="839" height="{height - 1}" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>',
