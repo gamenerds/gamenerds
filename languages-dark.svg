@@ -1,59 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="258" viewBox="0 0 840 258" role="img" aria-labelledby="t">
-<title id="t">Top languages by share of lines added: past year and past 30 days</title>
+<title id="t">Top languages by share of lines added: past 60 days, and the 305 days before that</title>
 <style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#efefef}.m{fill:#9c9c9c;font-size:12px}.h{font-weight:600}</style>
 <rect x=".5" y=".5" width="839" height="257" rx="6" fill="#0d1117" stroke="#3d444d"/>
 <text class="h" x="20" y="30" style="font-size:15px">Languages</text>
 <text class="m" x="820" y="30" text-anchor="end">share of lines added in my commits</text>
-<text class="h" x="20" y="66">Past year</text>
-<text class="m" x="354" y="66" text-anchor="end">826,825 lines</text>
+<text class="h" x="20" y="66">Past 60 days</text>
+<text class="m" x="354" y="66" text-anchor="end">567,999 lines</text>
 <text x="20" y="101">Blood</text>
 <rect x="114" y="92" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="114" y="92" width="100.1" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="364" y="100">42%</text>
-<text x="20" y="127">TypeScript</text>
+<rect x="114" y="92" width="145.7" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="364" y="100">61%</text>
+<text x="20" y="127">Python</text>
 <rect x="114" y="118" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="114" y="118" width="58.9" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="364" y="126">25%</text>
-<text x="20" y="153">Vue</text>
+<rect x="114" y="118" width="32.7" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="364" y="126">14%</text>
+<text x="20" y="153">TypeScript</text>
 <rect x="114" y="144" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="114" y="144" width="34.1" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="364" y="152">14%</text>
-<text x="20" y="179">Python</text>
+<rect x="114" y="144" width="26.3" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="364" y="152">11%</text>
+<text x="20" y="179">Rust</text>
 <rect x="114" y="170" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="114" y="170" width="22.4" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="364" y="178">9%</text>
-<text x="20" y="205">Rust</text>
+<rect x="114" y="170" width="10.1" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="364" y="178">4%</text>
+<text x="20" y="205">Swift</text>
 <rect x="114" y="196" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="114" y="196" width="7.0" height="8" rx="4" fill="#338ced"/>
+<rect x="114" y="196" width="8.2" height="8" rx="4" fill="#338ced"/>
 <text class="m" x="364" y="204">3%</text>
 <text x="20" y="231">Other</text>
 <rect x="114" y="222" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="114" y="222" width="17.5" height="8" rx="4" fill="#338ced"/>
+<rect x="114" y="222" width="17.0" height="8" rx="4" fill="#338ced"/>
 <text class="m" x="364" y="230">7%</text>
-<text class="h" x="440" y="66">Past 30 days</text>
-<text class="m" x="774" y="66" text-anchor="end">542,721 lines</text>
-<text x="440" y="101">Blood</text>
+<text class="h" x="440" y="66">305 days before that</text>
+<text class="m" x="774" y="66" text-anchor="end">258,826 lines</text>
+<text x="440" y="101">TypeScript</text>
 <rect x="534" y="92" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="534" y="92" width="152.5" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="784" y="100">64%</text>
-<text x="440" y="127">Python</text>
+<rect x="534" y="92" width="130.4" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="784" y="100">54%</text>
+<text x="440" y="127">Vue</text>
 <rect x="534" y="118" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="534" y="118" width="33.0" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="784" y="126">14%</text>
-<text x="440" y="153">TypeScript</text>
+<rect x="534" y="118" width="101.5" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="784" y="126">42%</text>
+<text x="440" y="153">JavaScript</text>
 <rect x="534" y="144" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="534" y="144" width="23.3" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="784" y="152">10%</text>
-<text x="440" y="179">Rust</text>
+<rect x="534" y="144" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="784" y="152">1%</text>
+<text x="440" y="179">HTML</text>
 <rect x="534" y="170" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="534" y="170" width="10.6" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="784" y="178">4%</text>
-<text x="440" y="205">Swift</text>
+<rect x="534" y="170" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="784" y="178">&lt;1%</text>
+<text x="440" y="205">Solidity</text>
 <rect x="534" y="196" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="534" y="196" width="8.5" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="784" y="204">4%</text>
+<rect x="534" y="196" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="784" y="204">&lt;1%</text>
 <text x="440" y="231">Other</text>
 <rect x="534" y="222" width="240" height="8" rx="4" fill="#21262d"/>
-<rect x="534" y="222" width="12.1" height="8" rx="4" fill="#338ced"/>
-<text class="m" x="784" y="230">5%</text>
+<rect x="534" y="222" width="4.0" height="8" rx="4" fill="#338ced"/>
+<text class="m" x="784" y="230">&lt;1%</text>
 </svg>
