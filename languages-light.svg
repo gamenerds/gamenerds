@@ -5,24 +5,24 @@
 <text class="h" x="20" y="30" style="font-size:15px">Languages</text>
 <text class="m" x="820" y="30" text-anchor="end">share of lines added in my commits</text>
 <text class="h" x="124" y="66">All time</text>
-<text class="m" x="284" y="66" text-anchor="end">586,909 lines</text>
+<text class="m" x="284" y="66" text-anchor="end">576,501 lines</text>
 <rect x="124" y="92" width="160" height="8" rx="4" fill="#efefef"/>
-<rect x="124" y="92" width="67.4" height="8" rx="4" fill="#257de0"/>
-<text class="m" x="294" y="100">42%</text>
+<rect x="124" y="92" width="68.6" height="8" rx="4" fill="#257de0"/>
+<text class="m" x="294" y="100">43%</text>
 <rect x="124" y="118" width="160" height="8" rx="4" fill="#efefef"/>
-<rect x="124" y="118" width="35.8" height="8" rx="4" fill="#257de0"/>
-<text class="m" x="294" y="126">22%</text>
+<rect x="124" y="118" width="36.5" height="8" rx="4" fill="#257de0"/>
+<text class="m" x="294" y="126">23%</text>
 <rect x="124" y="144" width="160" height="8" rx="4" fill="#efefef"/>
-<rect x="124" y="144" width="21.1" height="8" rx="4" fill="#257de0"/>
+<rect x="124" y="144" width="21.5" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="294" y="152">13%</text>
 <rect x="124" y="170" width="160" height="8" rx="4" fill="#efefef"/>
-<rect x="124" y="170" width="15.2" height="8" rx="4" fill="#257de0"/>
-<text class="m" x="294" y="178">9%</text>
+<rect x="124" y="170" width="12.6" height="8" rx="4" fill="#257de0"/>
+<text class="m" x="294" y="178">8%</text>
 <rect x="124" y="196" width="160" height="8" rx="4" fill="#efefef"/>
-<rect x="124" y="196" width="6.5" height="8" rx="4" fill="#257de0"/>
+<rect x="124" y="196" width="6.6" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="294" y="204">4%</text>
 <rect x="124" y="222" width="160" height="8" rx="4" fill="#efefef"/>
-<rect x="124" y="222" width="5.3" height="8" rx="4" fill="#257de0"/>
+<rect x="124" y="222" width="5.4" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="294" y="230">3%</text>
 <rect x="124" y="248" width="160" height="8" rx="4" fill="#efefef"/>
 <rect x="124" y="248" width="4.0" height="8" rx="4" fill="#257de0"/>
