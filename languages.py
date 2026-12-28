@@ -5,8 +5,8 @@ organizations in PROFILE_ORGS (space separated). Only combined totals are publis
 """
 import os
 import re
+import shutil
 import subprocess
-import tempfile
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -14,6 +14,7 @@ from pathlib import Path
 
 OWNER = "gamenerds"
 AUTHORS = {"gamenerds", "Game Nerds", "Alex Novosad", 'Alex "Sasha" Novosad'}
+CACHE = Path.home() / "Library/Caches/gamenerds-profile"
 DAY = 86400
 WINDOWS = {"All time": None, "Past year": 365 * DAY, "Past 30 days": 30 * DAY}
 MIN_SHARE = 0.01  # languages below this share of all time are totalled under Other
@@ -85,10 +86,21 @@ def parse_log(log):
                 yield commit, when, path.rstrip('}"'), int(added)
 
 
-def additions(repo, root):
-    path = f"{root}/{repo}"
-    run("gh", "repo", "clone", repo, path, "--", "--bare", "--single-branch")
-    log = run("git", "-C", path, "log", "--reverse", "--no-merges", "-M", "--raw", "--numstat", "--format=%x01%at%x02%an%x02%H")
+def sync(repo):
+    """Clone the repo into the cache, or fetch what is new, and leave FETCH_HEAD at its default branch."""
+    path = CACHE / repo
+    if not path.exists():
+        partial = path.with_name(path.name + ".partial")
+        shutil.rmtree(partial, ignore_errors=True)
+        run("gh", "repo", "clone", repo, str(partial), "--", "--bare", "--single-branch")
+        partial.rename(path)
+    run("git", "-C", str(path), "fetch", "-q", "origin", "HEAD")
+    return str(path)
+
+
+def additions(repo):
+    log = run("git", "-C", sync(repo), "log", "FETCH_HEAD", "--reverse", "--no-merges", "-M",
+              "--raw", "--numstat", "--format=%x01%at%x02%an%x02%H")
     return {(commit, file): (when, LANGUAGE[ext], added) for commit, when, file, added in parse_log(log)
             if (ext := file.rpartition(".")[2].lower()) in LANGUAGE and not VENDORED.search(file)}
 
@@ -144,10 +156,10 @@ def render(totals, theme):
 
 
 def main():
-    with tempfile.TemporaryDirectory() as root, ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(6) as pool:
         # Keyed by commit and file, so history copied between repos counts once.
         rows = {}
-        for repo_rows in pool.map(lambda repo: additions(repo, root), list_repos()):
+        for repo_rows in pool.map(additions, list_repos()):
             rows.update(repo_rows)
     if not rows:
         raise SystemExit("no commits matched, keeping the existing card")
