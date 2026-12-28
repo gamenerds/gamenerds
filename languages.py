@@ -16,8 +16,8 @@ OWNER = "gamenerds"
 AUTHORS = {"gamenerds", "Game Nerds", "Alex Novosad", 'Alex "Sasha" Novosad'}
 CACHE = Path.home() / "Library/Caches/gamenerds-profile"
 DAY = 86400
-WINDOWS = {"All time": None, "Past year": 365 * DAY, "Past 30 days": 30 * DAY}
-MIN_SHARE = 0.01  # languages below this share of all time are totalled under Other
+WINDOWS = {"Past year": 365 * DAY, "Past 30 days": 30 * DAY}
+TOP = 5  # per window; the rest are totalled under Other
 
 EXTENSIONS = {
     "Blood": "blood", "WGSL": "wgsl", "Solidity": "sol",
@@ -125,49 +125,44 @@ def tally(rows, now):
     totals = {name: Counter() for name in WINDOWS}
     for when, lang, added in rows:
         for name, span in WINDOWS.items():
-            if span is None or when >= now - span:
+            if when >= now - span:
                 totals[name][lang] += added
     return totals
 
 
 def percent(share):
-    if share == 0:
-        return "–"
     return "&lt;1%" if share < 0.01 else f"{share:.0%}"
 
 
+def top_languages(counts):
+    ranked = counts.most_common()
+    rest = sum(count for _, count in ranked[TOP:])
+    return ranked[:TOP] + ([("Other", rest)] if rest else [])
+
+
 def render(totals, theme):
-    overall = totals["All time"]
-    langs = [lang for lang, count in overall.most_common() if count >= MIN_SHARE * overall.total()]
-    if len(overall) > len(langs):
-        langs.append("Other")
-    left, col, bar, row, top = 124, 232, 160, 26, 92
-    height = top + row * len(langs) + 14
+    label, bar, row, top = 94, 240, 26, 92
+    height = top + row * (TOP + 1) + 10
     c = THEMES[theme]
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img" aria-labelledby="t">',
-        '<title id="t">Languages by share of lines added: all time, past year, past 30 days</title>',
+        '<title id="t">Top languages by share of lines added: past year and past 30 days</title>',
         f'<style>text{{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:{c["ink"]}}}'
         f'.m{{fill:{c["muted"]};font-size:12px}}.h{{font-weight:600}}</style>',
         f'<rect x=".5" y=".5" width="839" height="{height - 1}" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>',
         '<text class="h" x="20" y="30" style="font-size:15px">Languages</text>',
         '<text class="m" x="820" y="30" text-anchor="end">share of lines added in my commits</text>',
     ]
-    for i, name in enumerate(WINDOWS):
-        x = left + i * col
-        total = sum(totals[name].values())
-        out.append(f'<text class="h" x="{x}" y="66">{name}</text>')
+    for left, (name, counts) in zip((20, 440), totals.items()):
+        x, total = left + label, counts.total()
+        out.append(f'<text class="h" x="{left}" y="66">{name}</text>')
         out.append(f'<text class="m" x="{x + bar}" y="66" text-anchor="end">{total:,} lines</text>')
-        for j, lang in enumerate(langs):
-            y = top + j * row
-            count = totals[name][lang] if lang != "Other" else total - sum(totals[name][l] for l in langs)
-            share = count / total if total else 0
+        for i, (lang, count) in enumerate(top_languages(counts)):
+            y, share = top + i * row, count / total
+            out.append(f'<text x="{left}" y="{y + 9}">{lang}</text>')
             out.append(f'<rect x="{x}" y="{y}" width="{bar}" height="8" rx="4" fill="{c["track"]}"/>')
-            if share:
-                out.append(f'<rect x="{x}" y="{y}" width="{max(4, share * bar):.1f}" height="8" rx="4" fill="{c["bar"]}"/>')
+            out.append(f'<rect x="{x}" y="{y}" width="{max(4, share * bar):.1f}" height="8" rx="4" fill="{c["bar"]}"/>')
             out.append(f'<text class="m" x="{x + bar + 10}" y="{y + 8}">{percent(share)}</text>')
-    for j, lang in enumerate(langs):
-        out.append(f'<text x="20" y="{top + j * row + 9}">{lang}</text>')
     return "\n".join([*out, "</svg>", ""])
 
 
