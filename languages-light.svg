@@ -5,36 +5,36 @@
 <text class="h" x="20" y="30" style="font-size:15px">Languages</text>
 <text class="m" x="820" y="30" text-anchor="end">share of lines added in my commits</text>
 <text class="h" x="20" y="66">Past 60 days</text>
-<text class="m" x="354" y="66" text-anchor="end">567,999 lines</text>
+<text class="m" x="354" y="66" text-anchor="end">586,708 lines</text>
 <text x="20" y="101">Blood</text>
 <rect x="114" y="92" width="240" height="8" rx="4" fill="#efefef"/>
-<rect x="114" y="92" width="145.7" height="8" rx="4" fill="#257de0"/>
+<rect x="114" y="92" width="146.0" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="364" y="100">61%</text>
 <text x="20" y="127">Python</text>
 <rect x="114" y="118" width="240" height="8" rx="4" fill="#efefef"/>
-<rect x="114" y="118" width="32.7" height="8" rx="4" fill="#257de0"/>
-<text class="m" x="364" y="126">14%</text>
+<rect x="114" y="118" width="31.6" height="8" rx="4" fill="#257de0"/>
+<text class="m" x="364" y="126">13%</text>
 <text x="20" y="153">TypeScript</text>
 <rect x="114" y="144" width="240" height="8" rx="4" fill="#efefef"/>
-<rect x="114" y="144" width="26.3" height="8" rx="4" fill="#257de0"/>
+<rect x="114" y="144" width="26.9" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="364" y="152">11%</text>
 <text x="20" y="179">Rust</text>
 <rect x="114" y="170" width="240" height="8" rx="4" fill="#efefef"/>
-<rect x="114" y="170" width="10.1" height="8" rx="4" fill="#257de0"/>
+<rect x="114" y="170" width="9.8" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="364" y="178">4%</text>
 <text x="20" y="205">Swift</text>
 <rect x="114" y="196" width="240" height="8" rx="4" fill="#efefef"/>
-<rect x="114" y="196" width="8.2" height="8" rx="4" fill="#257de0"/>
+<rect x="114" y="196" width="7.9" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="364" y="204">3%</text>
 <text x="20" y="231">Other</text>
 <rect x="114" y="222" width="240" height="8" rx="4" fill="#efefef"/>
-<rect x="114" y="222" width="17.0" height="8" rx="4" fill="#257de0"/>
+<rect x="114" y="222" width="17.7" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="364" y="230">7%</text>
 <text class="h" x="440" y="66">305 days before that</text>
-<text class="m" x="774" y="66" text-anchor="end">258,826 lines</text>
+<text class="m" x="774" y="66" text-anchor="end">258,918 lines</text>
 <text x="440" y="101">TypeScript</text>
 <rect x="534" y="92" width="240" height="8" rx="4" fill="#efefef"/>
-<rect x="534" y="92" width="130.4" height="8" rx="4" fill="#257de0"/>
+<rect x="534" y="92" width="130.5" height="8" rx="4" fill="#257de0"/>
 <text class="m" x="784" y="100">54%</text>
 <text x="440" y="127">Vue</text>
 <rect x="534" y="118" width="240" height="8" rx="4" fill="#efefef"/>
